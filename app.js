@@ -14,7 +14,7 @@ const PLACES = [
   },
   {
     id: 2,
-    name: "Padel Cafe",
+    name: "Cafe",
     type: "Food & drink",
     description: "Fresh coffee, cold drinks and relaxed bites overlooking the energy of the padel courts.",
     image: "images/02-padel-cafe.jpg",
@@ -52,14 +52,14 @@ const PLACES = [
   },
   {
     id: 7,
-    name: "Wellness",
+    name: "Wellness Facilities",
     type: "Wellness",
     description: "A restorative space featuring saunas, ice baths and dedicated areas for recovery and relaxation.",
     image: "images/07-wellness.jpg",
   },
   {
     id: 8,
-    name: "Bar",
+    name: "Sunset Bar",
     type: "Food & drink",
     description: "An open-air bar for relaxed drinks, golden-hour gatherings and Lombok’s spectacular sunsets.",
     image: "images/08-bar.jpg",
@@ -80,7 +80,7 @@ const PLACES = [
   },
   {
     id: 11,
-    name: "Kid Play",
+    name: "Kids Play Area",
     type: "Activities",
     description: "A safe space designed with natural materials for Laga’s youngest guests.",
     image: "images/11-kid-play.jpg",
@@ -101,48 +101,41 @@ const PLACES = [
   },
   {
     id: 14,
-    name: "Wooden Walkway",
-    type: "Path",
-    description: "A landscaped timber boardwalk connecting the residences and resort facilities directly to the beach.",
-    image: "images/14-wooden-walkway.jpg",
-  },
-  {
-    id: 15,
-    name: "Villa Laga",
+    name: "Villa Muara",
     type: "Villa",
-    description: "A collection of beautifully designed one-bedroom hotel suites within the heart of the Laga destination.",
+    description: "A collection of beautifully designed one-bedroom villas within the heart of the Laga destination.",
     image: "images/15-villa-laga.jpg",
   },
   {
-    id: 16,
-    name: "Villa Muara",
+    id: 15,
+    name: "Villa Muara Beachfront",
     type: "Villa",
     description: "Private one-bedroom beachfront pool villas designed for couples, retreats and relaxed tropical living.",
     image: "images/16-villa-muara.jpg",
   },
   {
-    id: 17,
-    name: "Beach Front Pool",
+    id: 16,
+    name: "Beachfront Pool",
     type: "Pool",
     description: "A peaceful pool overlooking the coastline, reserved for guests staying within the beachfront residences and using the beach shack.",
     image: "images/17-beachfront-pool.jpg",
   },
   {
-    id: 18,
+    id: 17,
     name: "The Beach Shack",
     type: "Food & drink",
     description: "A casual beachside spot for refreshments, laid-back afternoons and barefoot gatherings by the ocean.",
     image: "images/18-beach-shack.jpg",
   },
   {
-    id: 19,
+    id: 18,
     name: "The Beach",
     type: "Beach",
     description: "Direct access to Kuta Bay for morning walks, swimming, sunset views and days beside the sea.",
     image: "images/19-the-beach.jpg",
   },
   {
-    id: 20,
+    id: 19,
     name: "The Groove Groin",
     type: "Landmark",
     description: "A distinctive coastal viewpoint where the river, beach and ocean landscape come together.",
@@ -183,6 +176,16 @@ const FILTER_MARKUP = `
     <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#7d1c18" flood-opacity="0.85" />
   </filter>
 `;
+
+// Availability badges on individual villas, in viewBox units. Centers match
+// the status rects in the approved master-plan SVG (wisonwold 2).
+const STATUS_LABELS = [
+  { text: "SOLD", x: 743, y: 361 },
+  { text: "SOLD", x: 698, y: 396 },
+  { text: "SOLD", x: 661, y: 430 },
+  { text: "UNDER OFFER", x: 880, y: 381 },
+  { text: "SOLD", x: 836, y: 540 },
+];
 
 const markerLayer = document.querySelector("#marker-layer");
 const mapArt = document.querySelector("#map-art");
@@ -363,6 +366,17 @@ function tagPlaceGroups(svg) {
     group.classList.add("place");
     group.dataset.locationId = String(id);
     groups.set(id, group);
+  });
+}
+
+function buildStatusLabels() {
+  STATUS_LABELS.forEach((label) => {
+    const badge = document.createElement("span");
+    badge.className = "status-label";
+    badge.textContent = label.text;
+    badge.style.left = `${(label.x / VIEWBOX.width) * 100}%`;
+    badge.style.top = `${(label.y / VIEWBOX.height) * 100}%`;
+    markerLayer.append(badge);
   });
 }
 
@@ -685,6 +699,7 @@ async function start() {
   try {
     await loadMap();
     buildMarkers();
+    buildStatusLabels();
     buildHitMap();
     updateTransform();
     selectPlace(PLACES[0].id, { scroll: false });
