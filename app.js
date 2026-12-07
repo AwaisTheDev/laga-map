@@ -178,12 +178,14 @@ const FILTER_MARKUP = `
 `;
 
 // Availability badges on individual villas, in viewBox units. Centers match
-// the status rects in the approved master-plan SVG (wisonwold 2).
+// the status rects in the approved master-plan SVG (wisonwold 3).
 const STATUS_LABELS = [
+  { text: "SOLD", x: 816, y: 287 },
+  { text: "SOLD", x: 910, y: 346 },
   { text: "SOLD", x: 743, y: 361 },
   { text: "SOLD", x: 698, y: 396 },
+  { text: "SOLD", x: 986, y: 415 },
   { text: "SOLD", x: 661, y: 430 },
-  { text: "UNDER OFFER", x: 880, y: 381 },
   { text: "SOLD", x: 836, y: 540 },
 ];
 

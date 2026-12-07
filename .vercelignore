@@ -2,7 +2,7 @@
 .cursor
 .seoagent
 .git
+.tmp
 .tmp-*
 .DS_Store
 AGENTS.md
-wisonwold 2.svg
